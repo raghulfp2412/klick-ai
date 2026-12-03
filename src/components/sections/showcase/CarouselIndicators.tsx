@@ -49,7 +49,7 @@ export function CarouselIndicators({
               aria-selected={isActive}
               aria-label={`View ${slide.title}`}
               onClick={() => onSelect(idx)}
-              className="group relative flex h-5 cursor-pointer items-center rounded-full px-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F45B0A]/60 focus-visible:ring-offset-2"
+              className="group relative flex h-5 cursor-pointer touch-manipulation items-center rounded-full px-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F45B0A]/60 focus-visible:ring-offset-2"
             >
               <m.span
                 initial={false}

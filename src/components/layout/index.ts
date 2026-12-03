@@ -1,4 +1,5 @@
 export { AppShell } from "./AppShell";
+export { BrandLogoLink } from "./BrandLogoLink";
 export { Container } from "./Container";
 export { FloatingWhatsAppButton } from "./FloatingWhatsAppButton";
 export { Footer } from "./Footer";

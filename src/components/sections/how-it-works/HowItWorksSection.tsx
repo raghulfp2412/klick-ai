@@ -121,7 +121,7 @@ export function HowItWorksSection({
                   type="button"
                   onClick={() => handleSelectStage(step.id)}
                   className={cn(
-                    "cursor-pointer whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11px] font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F45B0A]/60 focus-visible:ring-offset-2 sm:px-3.5 sm:text-xs",
+                    "cursor-pointer touch-manipulation whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11px] font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F45B0A]/60 focus-visible:ring-offset-2 sm:px-3.5 sm:text-xs",
                     selected
                       ? "bg-[#F45B0A] text-white shadow-[0_2px_8px_-2px_rgba(244,91,10,0.4)]"
                       : "text-[#666666] hover:text-[#111111]"

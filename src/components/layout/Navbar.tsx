@@ -2,13 +2,12 @@
 
 import { AnimatePresence, m } from "framer-motion";
 import { LogIn, Menu, X } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { RequestDemoButton } from "@/components/ui";
 import { FINAL_CTA_DATA } from "@/data/cta";
 import { NAV_ACTIONS, NAV_ITEMS } from "@/data/navigation";
 import { cn } from "@/lib/utils";
+import { BrandLogoLink } from "./BrandLogoLink";
 
 /**
  * Floating curved top navigation bar:
@@ -40,21 +39,12 @@ export function Navbar() {
         >
           {/* Left Column: Original Uploaded Logo */}
           <div className="flex shrink-0 items-center justify-self-start">
-            <Link
-              href="/"
-              className="inline-flex items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#10151f]"
-              aria-label="Klick home"
-            >
-              <Image
-                src="/images/logo/klick-logo.webp"
-                alt="Klick AI"
-                width={375}
-                height={126}
-                sizes="(max-width: 640px) 100px, (max-width: 1024px) 116px, 125px"
-                priority
-                className="h-auto w-[100px] sm:w-[116px] lg:w-[125px]"
-              />
-            </Link>
+            <BrandLogoLink
+              priority
+              sizes="(max-width: 640px) 100px, (max-width: 1024px) 116px, 125px"
+              imageClassName="h-auto w-[100px] sm:w-[116px] lg:w-[125px]"
+              onClick={() => setMobileOpen(false)}
+            />
           </div>
 
           {/* Center Column: Navigation Links (iPad Pro 1024px+ / Desktop) */}

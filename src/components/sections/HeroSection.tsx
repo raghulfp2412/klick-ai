@@ -2,7 +2,6 @@ import { LogIn } from "lucide-react";
 import { Container } from "@/components/layout";
 import {
   AnimatedStatValue,
-  MotionFade,
   RequestDemoButton,
   TypingWord,
 } from "@/components/ui";
@@ -60,14 +59,15 @@ export function HeroSection({
 }: HeroSectionProps) {
   return (
     <section
+      id="hero"
       aria-labelledby="hero-heading"
-      className="bg-white pt-7 pb-10 sm:pt-10 sm:pb-14 lg:pt-10 lg:pb-14 xl:pt-14 xl:pb-16"
+      className="scroll-mt-24 bg-white pt-7 pb-10 sm:pt-10 sm:pb-14 lg:pt-10 lg:pb-14 xl:pt-14 xl:pb-16"
     >
       <Container>
         {/* Two-column hero grid: ~52% left content, ~48% right showcase */}
         <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-[minmax(0,52fr)_minmax(0,48fr)] lg:gap-9 xl:grid-cols-[minmax(0,1fr)_560px] xl:gap-14 2xl:grid-cols-[minmax(0,1fr)_575px]">
-          {/* Left Hero Column */}
-          <MotionFade className="flex min-w-0 flex-col items-center text-center lg:items-start lg:text-left">
+          {/* Left Hero Column (immediate SSR visibility for fast LCP) */}
+          <div className="flex min-w-0 flex-col items-center text-center lg:items-start lg:text-left">
             {/* Badge */}
             <div className="inline-flex max-w-full items-center justify-center gap-2 rounded-2xl border border-[#E5E7EB] bg-white px-3.5 py-1.5 text-[11.5px] font-medium leading-snug text-[#10151f] shadow-[0_1px_2px_rgba(16,21,31,0.04)] sm:rounded-full sm:text-xs">
               <span
@@ -116,7 +116,7 @@ export function HeroSection({
                 <span>{content.secondaryCta.label}</span>
               </a>
             </div>
-          </MotionFade>
+          </div>
 
           {/* Right Hero Column: Preserved 3-Slide Product Showcase */}
           <div className="flex min-w-0 justify-center lg:justify-end">
@@ -125,7 +125,7 @@ export function HeroSection({
         </div>
 
         {/* Bottom 4-Column Boxed Statistics */}
-        <MotionFade delay={0.1} className="mt-8 w-full sm:mt-10 xl:mt-12">
+        <div className="mt-8 w-full sm:mt-10 xl:mt-12">
           <div className="w-full overflow-hidden rounded-[18px] border border-[#E5E7EB] bg-[#E5E7EB] shadow-[0_12px_32px_-12px_rgba(16,21,31,0.08),0_2px_8px_-2px_rgba(16,21,31,0.04)]">
             <dl className="grid w-full grid-cols-2 gap-px lg:min-h-[114px] lg:grid-cols-[repeat(4,minmax(0,1fr))] xl:min-h-[124px]">
               {stats.map((stat) => (
@@ -143,7 +143,7 @@ export function HeroSection({
               ))}
             </dl>
           </div>
-        </MotionFade>
+        </div>
       </Container>
     </section>
   );

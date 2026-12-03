@@ -29,16 +29,14 @@ export function TypingWord({
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { amount: 0.1 });
   const prefersReducedMotion = useReducedMotion();
-  const [visibleCount, setVisibleCount] = useState<number>(
-    prefersReducedMotion ? word.length : 0
-  );
+  const [visibleCount, setVisibleCount] = useState<number>(word.length);
 
   useEffect(() => {
     if (prefersReducedMotion || !isInView || word.length === 0) return;
 
     let timerId: number | undefined;
-    let count = 0;
-    let direction: "typing" | "deleting" = "typing";
+    let count = word.length;
+    let direction: "typing" | "deleting" = "deleting";
 
     const scheduleNext = (waitMs: number) => {
       timerId = window.setTimeout(() => {
@@ -71,7 +69,7 @@ export function TypingWord({
       }, waitMs);
     };
 
-    scheduleNext(delayMs);
+    scheduleNext(Math.max(delayMs, 900));
 
     return () => {
       if (timerId !== undefined) window.clearTimeout(timerId);

@@ -23,7 +23,7 @@ export function RequestDemoButton({
       href={href}
       onClick={onClick}
       className={cn(
-        "group inline-flex h-[44px] cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[14px] bg-[#F45B0A] px-4 text-[14px] font-semibold text-white shadow-[0_4px_14px_-2px_rgba(244,91,10,0.38)] transition-all duration-200 hover:bg-[#E94F00] hover:shadow-[0_6px_18px_-2px_rgba(233,79,0,0.45)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10151f]",
+        "group inline-flex h-[44px] cursor-pointer touch-manipulation items-center justify-center gap-1.5 whitespace-nowrap rounded-[14px] bg-[#F45B0A] px-4 text-[14px] font-semibold text-white shadow-[0_4px_14px_-2px_rgba(244,91,10,0.38)] transition-all duration-200 hover:bg-[#E94F00] hover:shadow-[0_6px_18px_-2px_rgba(233,79,0,0.45)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10151f]",
         className
       )}
     >

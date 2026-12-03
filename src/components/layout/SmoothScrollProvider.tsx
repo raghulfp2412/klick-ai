@@ -2,7 +2,6 @@
 
 import { domAnimation, LazyMotion, MotionConfig, useReducedMotion } from "framer-motion";
 import { ReactLenis } from "lenis/react";
-import "lenis/dist/lenis.css";
 import type { ReactNode } from "react";
 
 interface SmoothScrollProviderProps {
